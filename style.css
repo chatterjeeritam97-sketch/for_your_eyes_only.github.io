@@ -1,0 +1,153 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Comic Sans MS', cursive;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+
+  animation: gradient 6s linear infinite;
+  background-size: 400% 400%;
+}
+
+/* Gradient animation (same as yours, slightly slower for nicer effect) */
+@keyframes gradient {
+    0% {background: #FFE5D0;}
+    8% {background: #FFD6BA;}
+    16% {background: #FFC4A3;}
+    24% {background: #FFB38A;}
+    32% {background: #FFA07A;}
+    40% {background: #FF8C66;}
+    48% {background: #FF7F50;}
+    56% {background: #FF8C66;}
+    64% {background: #FFA07A;}
+    72% {background: #FFB38A;}
+    80% {background: #FFC4A3;}
+    88% {background: #FFD6BA;}
+    100% {background: #FFE5D0;}
+}
+
+/* Crayon texture overlay */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  /* Noise texture (base64 tiny pattern) */
+  background-image: url("https://www.transparenttextures.com/patterns/asfalt-light.png");
+
+  opacity: 0.25;              /* adjust for strength */
+  mix-blend-mode: multiply;   /* gives crayon feel */
+  pointer-events: none;
+}
+
+/* Optional: rough strokes effect */
+body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(255,255,255,0.05) 0px,
+    rgba(255,255,255,0.05) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+
+  opacity: 0.2;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.title {
+  text-align: center;
+  color: white;
+  margin-top: 10px;
+  font-size: 2rem;
+  text-shadow: 0 0 10px #fff;
+}
+
+.section {
+  display: none;
+  height: 90vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.section.active {
+  display: flex;
+}
+
+.row {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+img {
+  width: 150px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.center {
+  width: 200px;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background: white;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 0 10px white;
+  animation: float 2s ease-in-out infinite;
+}
+
+.btn-group {
+  display: flex;
+  gap: 15px;
+}
+
+/* FLOATING EFFECT */
+@keyframes float {
+  0% {transform: translateY(0);}
+  50% {transform: translateY(-10px);}
+  100% {transform: translateY(0);}
+}
+
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  img {
+    width: 100px;
+  }
+
+  .center {
+    width: 150px;
+  }
+
+  .row {
+    flex-direction: column;
+  }
+}
+
+/* CONFETTI */
+#confetti {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}

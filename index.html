@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Momo n Gogo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<h1 class="title">❤️ momo n' gogo ❤️</h1>
+
+<!-- HIDE -->
+<div id="hide" class="section active">
+  <div class="row">
+    <img src="assets/hide_flowers_boy.png" class="float"/>
+    <img src="assets/hide_flowers_girl.png" class="float"/>
+  </div>
+  <button onclick="goTo('show')">Proceed</button>
+</div>
+
+<!-- SHOW -->
+<div id="show" class="section">
+  <div class="row">
+    <img src="assets/give_flower_boy.png" class="float"/>
+    <img src="assets/give_flower_girl.png" class="float"/>
+  </div>
+  <div class="btn-group">
+    <button onclick="goTo('happy')">Say Yes 💕</button>
+    <button onclick="goTo('sad')">Say No 💔</button>
+  </div>
+</div>
+
+<!-- HAPPY -->
+<div id="happy" class="section">
+  <canvas id="confetti"></canvas>
+
+  <div class="row">
+    <img src="assets/boy_happy_flowers.png" class="float"/>
+    <img src="assets/girl_happy_flowers.png" class="float"/>
+  </div>
+  <button onclick="goTo('hug')">Proceed</button>
+</div>
+
+<!-- HUG -->
+<div id="hug" class="section">
+  <img src="assets/boy_hug_girl.png" class="float center"/>
+  <button onclick="goTo('hide')">⟲</button>
+</div>
+
+<!-- SAD -->
+<div id="sad" class="section">
+  <div class="row">
+    <img src="assets/boy_sad.png" class="float"/>
+    <img src="assets/girl_sad.png" class="float"/>
+  </div>
+  <button onclick="goTo('hide')">⟲</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
